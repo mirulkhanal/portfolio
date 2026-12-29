@@ -35,7 +35,7 @@ const Portfolio = () => {
         <SectionInner>
           <SectionHeader style={{ marginBottom: 0 }}>
             <Eyebrow>Project archive</Eyebrow>
-            <SectionTitle id='portfolio-title'>
+            <SectionTitle as='h1' id='portfolio-title'>
               Selected case studies and open-source work.
             </SectionTitle>
             <SectionIntro>

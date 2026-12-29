@@ -3,14 +3,20 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext();
 const STORAGE_KEY = 'portfolio:theme';
 
+const readPreferredTheme = () => {
+  const savedTheme = localStorage.getItem(STORAGE_KEY);
+
+  if (savedTheme) return savedTheme === 'dark';
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+};
+
 export const ThemeProvider = ({ children }) => {
-  const [isDark, setIsDark] = useState(() => {
-    const savedTheme = localStorage.getItem(STORAGE_KEY);
+  const [isDark, setIsDark] = useState(true);
 
-    if (savedTheme) return savedTheme === 'dark';
-
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  useEffect(() => {
+    setIsDark(readPreferredTheme());
+  }, []);
 
   useEffect(() => {
     const theme = isDark ? 'dark' : 'light';

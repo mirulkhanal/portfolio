@@ -204,7 +204,7 @@ const Resume = () => (
         <HeaderLayout>
           <SectionHeader style={{ marginBottom: 0 }}>
             <Eyebrow>Résumé</Eyebrow>
-            <SectionTitle id='resume-title'>
+            <SectionTitle as='h1' id='resume-title'>
               {profile.name}, {profile.role}
             </SectionTitle>
             <SectionIntro>{profile.resumeSummary}</SectionIntro>

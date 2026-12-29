@@ -156,6 +156,7 @@ const Footer = () => {
               <Link to='/portfolio'>Projects</Link>
               <Link to='/resume'>Résumé</Link>
               <Link to='/contact'>Contact</Link>
+              <Link to='/gympic/privacy'>GymPic privacy</Link>
             </FooterNav>
           </FooterSection>
 

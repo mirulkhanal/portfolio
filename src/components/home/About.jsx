@@ -109,7 +109,7 @@ const About = () => {
         <AboutContent>
           <Portrait
             src={profile.avatarPath}
-            alt=''
+            alt={`${profile.name}, ${profile.role}`}
             width='320'
             height='400'
             loading='lazy'

@@ -7,14 +7,13 @@ export const Phase = {
 };
 
 const usePrefersReducedMotion = () => {
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const handleChange = (event) => setReducedMotion(event.matches);
 
+    setReducedMotion(mediaQuery.matches);
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
@@ -24,9 +23,9 @@ const usePrefersReducedMotion = () => {
 
 const useTitle = (titles) => {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const [typedTitle, setTypedTitle] = useState('');
+  const [typedTitle, setTypedTitle] = useState(titles[0]);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [phase, setPhase] = useState(Phase.typing);
+  const [phase, setPhase] = useState(Phase.idle);
 
   useEffect(() => {
     if (prefersReducedMotion) {

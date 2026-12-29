@@ -1,4 +1,3 @@
-// src/main.jsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
@@ -19,9 +18,7 @@ const ThemeWrapper = () => {
   );
 };
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-
-root.render(
+const app = (
   <React.StrictMode>
     <BrowserRouter>
       <ThemeProvider>
@@ -30,3 +27,11 @@ root.render(
     </BrowserRouter>
   </React.StrictMode>
 );
+
+const rootElement = document.getElementById('root');
+
+if (rootElement.hasChildNodes()) {
+  ReactDOM.hydrateRoot(rootElement, app);
+} else {
+  ReactDOM.createRoot(rootElement).render(app);
+}

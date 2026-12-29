@@ -153,11 +153,11 @@ export const CuratedProjectGrid = ({ projects = curatedProjects }) => (
   <ProjectsGrid>
     {projects.map((project) => (
       <ProjectCard key={project.id}>
-        <ProjectVisual $tone={project.tone} aria-hidden='true'>
+        <ProjectVisual $tone={project.tone}>
           {project.image ? (
             <ProjectImage
               src={project.image}
-              alt=''
+              alt={`${project.title} project preview`}
               width='640'
               height='360'
               loading='lazy'

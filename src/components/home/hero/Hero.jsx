@@ -71,6 +71,18 @@ const Title = styled.h1`
   font-size: clamp(2.8rem, 7vw, 5.6rem);
   line-height: 0.98;
   letter-spacing: -0.065em;
+
+  > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 `;
 
 const TitlePrefix = styled.span`
@@ -122,9 +134,15 @@ const Hero = () => {
         <HeroText>
           <Eyebrow>Full-stack engineer · Kathmandu</Eyebrow>
           <Title id='hero-title'>
-            Hi, I’m Mirul.
-            <TitlePrefix>I’m a</TitlePrefix>
-            <DynamicTitle />
+            <span>
+              Mirul Khanal, full-stack engineer specializing in SaaS platforms,
+              mobile products, applied AI, APIs, and data systems.
+            </span>
+            <span aria-hidden='true'>
+              Hi, I’m Mirul.
+              <TitlePrefix>I’m a</TitlePrefix>
+              <DynamicTitle />
+            </span>
           </Title>
           <Bio>{profile.summary}</Bio>
           <Actions>
@@ -143,7 +161,7 @@ const Hero = () => {
             alt={`${profile.name}, ${profile.role}`}
             width='330'
             height='330'
-            fetchPriority='high'
+            fetchpriority='high'
           />
         </HeroPortrait>
       </HeroContent>

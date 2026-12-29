@@ -20,7 +20,7 @@ const NotFound = () => (
   <NotFoundBlock aria-labelledby='not-found-title'>
     <SectionInner>
       <Eyebrow>404 · Page not found</Eyebrow>
-      <SectionTitle id='not-found-title'>This route does not exist.</SectionTitle>
+      <SectionTitle as='h1' id='not-found-title'>This route does not exist.</SectionTitle>
       <SectionIntro>
         The page may have moved, or the address may be incomplete.
       </SectionIntro>

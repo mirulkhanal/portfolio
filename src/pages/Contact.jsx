@@ -150,7 +150,7 @@ const Contact = () => {
           <div>
             <SectionHeader style={{ marginBottom: 0 }}>
               <Eyebrow>Contact</Eyebrow>
-              <SectionTitle id='contact-title'>
+              <SectionTitle as='h1' id='contact-title'>
                 Let’s discuss the problem, not just the stack.
               </SectionTitle>
               <SectionIntro>

@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
 import Contact from './pages/Contact';
 import Resume from './pages/Resume';
+import GymPicPrivacy from './pages/GymPicPrivacy';
 import NotFound from './pages/NotFound';
 import GithubProvider from './context/GithubContext';
 
@@ -22,6 +23,7 @@ const App = () => {
         />
         <Route path='/resume' element={<Resume />} />
         <Route path='/contact' element={<Contact />} />
+        <Route path='/gympic/privacy' element={<GymPicPrivacy />} />
         <Route path='*' element={<NotFound />} />
       </Route>
     </Routes>

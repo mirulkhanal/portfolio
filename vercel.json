@@ -1,8 +1,21 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mirulkhanal.com.np"
+        }
+      ],
+      "destination": "https://www.mirulkhanal.com.np/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/gympic/privacy",
+      "destination": "/gympic/privacy.html"
     }
   ]
 }
